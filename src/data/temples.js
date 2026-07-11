@@ -1,0 +1,97 @@
+// src/data/temples.js
+
+export const temples = [
+  {
+    id: 1,
+    slug: "meenakshi-amman-temple-madurai",
+    name: "Meenakshi Amman Temple",
+    deity: "Goddess Meenakshi",
+    state: "Tamil Nadu",
+    location: "Madurai, Tamil Nadu",
+    lat: 9.9195,   // ← required for nearby search
+    lng: 78.1194,
+    description: "One of the largest temple complexes in India, famous for its towering gopurams.",
+    history: "Built by the Pandya dynasty around 6th century CE, rebuilt over centuries.",
+    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200",
+    timings: "5:00 AM – 12:30 PM, 4:00 PM – 10:00 PM",
+    dressCode: "Traditional attire required",
+    entryFee: "Free",
+    bestTimeToVisit: "October – March",
+    tags: ["Dravidian Architecture", "UNESCO", "Pilgrimage"],
+    featured: true,
+    rating: 4.9,
+    reviewCount: 12400,
+  },
+  {
+    id: 2,
+    slug: "somnath-temple-gujarat",
+    name: "Somnath Temple",
+    deity: "Lord Shiva",
+    state: "Gujarat",
+    location: "Prabhas Patan, Gujarat",
+    lat: 20.8880,
+    lng: 70.4013,
+    description: "The first among the twelve Jyotirlinga shrines of Shiva.",
+    history: "Mentioned in the Rig Veda, rebuilt after independence by Sardar Patel.",
+    image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?q=80&w=1200",
+    timings: "6:00 AM – 9:30 PM",
+    dressCode: "Modest clothing",
+    entryFee: "Free",
+    bestTimeToVisit: "November – February",
+    tags: ["Jyotirlinga", "Pilgrimage", "Coastal"],
+    featured: true,
+    rating: 4.8,
+    reviewCount: 8900,
+  },
+  {
+    id: 3,
+    slug: "brihadeeswarar-temple-thanjavur",
+    name: "Brihadeeswarar Temple",
+    deity: "Lord Shiva",
+    state: "Tamil Nadu",
+    location: "Thanjavur, Tamil Nadu",
+    lat: 10.7828,
+    lng: 79.1318,
+    description: "A UNESCO World Heritage Site built by Raja Raja Chola I.",
+    history: "Completed in 1010 CE, the shadow of the tower never falls on the ground at noon.",
+    image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1200",
+    timings: "6:00 AM – 8:30 PM",
+    dressCode: "Traditional attire",
+    entryFee: "Free",
+    bestTimeToVisit: "October – March",
+    tags: ["UNESCO", "Chola Architecture", "Pilgrimage"],
+    featured: false,
+    rating: 4.9,
+    reviewCount: 6700,
+  },
+  {
+    id: 4,
+    slug: "arulmigu-subramaniya-swamy-temple-tiruchendur",
+    name: "Tiruchendur Murugan Temple",
+    deity: "Lord Murugan",
+    state: "Tamil Nadu",
+    location: "Tiruchendur, Tamil Nadu",
+    lat: 8.4974,
+    lng: 78.1197,
+    description: "One of the six abodes of Murugan, perched on the Bay of Bengal coastline.",
+    history: "Ancient temple with Sangam-age references, expanded by later dynasties.",
+    image: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073?q=80&w=1200",
+    timings: "5:30 AM – 9:00 PM",
+    dressCode: "Traditional attire",
+    entryFee: "Free",
+    bestTimeToVisit: "October – February",
+    tags: ["Murugan", "Coastal", "Pilgrimage"],
+    featured: false,
+    rating: 4.7,
+    reviewCount: 5200,
+  },
+  // Add more temples following the same structure...
+];
+
+// O(1) slug lookup
+export const templeBySlug = Object.fromEntries(
+  temples.map((t) => [t.slug, t])
+);
+
+export const allDeities = [...new Set(temples.map((t) => t.deity))];
+export const allStates  = [...new Set(temples.map((t) => t.state))];
